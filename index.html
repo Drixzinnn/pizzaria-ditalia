@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pizzaria D'Itália em Sertânia - PE. Pizzas no forno a lenha (Tradicionais, Mais Recheadas, Premium e Doces), Esfirras, Pastéis de Forno e Bebidas." />
+  <meta name="theme-color" content="#b71c1c" />
+  <title>Pizzaria D'Itália | Forno a Lenha em Sertânia - PE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="#inicio" class="logo">
+        <img src="images/logo.jpg" alt="Logo Pizzaria D'Itália" style="height:56px;width:56px;border-radius:50%;object-fit:cover;" />
+        <span class="logo-text">Pizzaria D'Itália</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-btn" id="themeToggle" aria-label="Alternar modo escuro">🌙</button>
+        <button class="cart-btn" id="openCartBtn" aria-label="Abrir carrinho">
+          🛒 <span id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="tag">📍 Rua 13 de Maio (Cerâmica), Sertânia - PE</span>
+          <h1>Pizzas no forno a lenha, esfirras e pastéis de forno.</h1>
+          <p>
+            Escolha entre Pizzas Tradicionais, Mais Recheadas, Premium, Doces, Esfirras e Pastéis de Forno. Pizza meio-a-meio terá valor referente à pizza com maior valor.
+          </p>
+          <div class="hero-buttons">
+            <a href="#cardapio" class="btn btn-primary">Ver Cardápio Completo</a>
+            <a href="https://wa.me/558798173688?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="btn btn-whatsapp">
+              Chamar no WhatsApp
+            </a>
+          </div>
+          <div class="hero-highlights">
+            <div><strong>🔥 Forno a Lenha</strong><span>4, 6, 8, 12 e 14 fatias</span></div>
+            <div><strong>🥟 Esfirras</strong><span>Salgadas R$ 6 | Doces R$ 7</span></div>
+            <div><strong>🛵 Delivery</strong><span>(87) 9817-3688</span></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="images/pizza-lenha.jpg" alt="Pizza no Forno a Lenha" class="hero-card-img" />
+          <div class="hero-card-inner">
+            <span class="offer-label">🔥 Mais Pedida</span>
+            <h2>Pizza Tradicional (8 Fatias)</h2>
+            <p>20 sabores clássicos assados no forno a lenha. Peça já pelo WhatsApp!</p>
+            <div class="price-row">
+              <span class="price">R$ 35,00</span>
+              <button class="btn btn-accent btn-sm add-to-cart" data-name="Pizza Tradicional 8 Fatias" data-price="35.00">
+                Pedir Agora
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cardapio">
+      <div class="container">
+        <div class="section-header">
+          <span class="tag">Cardápio Oficial</span>
+          <h2>Escolha seu pedido</h2>
+          <p>Adicione ao carrinho e envie seu pedido pronto para o WhatsApp (87) 9817-3688.</p>
+        </div>
+
+        <div class="menu-controls">
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Buscar sabor, esfirra, pastel ou bebida..." aria-label="Buscar no cardápio" />
+          </div>
+          <div class="filter-tabs" role="tablist">
+            <button class="tab active" data-category="todos">Todos</button>
+            <button class="tab" data-category="tradicionais">Tradicionais</button>
+            <button class="tab" data-category="recheadas">Mais Recheadas</button>
+            <button class="tab" data-category="premium">Premium</button>
+            <button class="tab" data-category="doces">Pizzas Doces</button>
+            <button class="tab" data-category="esfirras">Esfirras</button>
+            <button class="tab" data-category="pasteis">Pastéis de Forno</button>
+            <button class="tab" data-category="bebidas">Bebidas</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- Pizzas Tradicionais -->
+          <article class="menu-item" data-category="tradicionais">
+            <img src="images/pizza-lenha.jpg" alt="Pizzas Tradicionais" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info">
+                <h3>Pizzas Tradicionais (4 a 14 Fatias)</h3>
+                <p>Calabresa, Mussarela, Napolitano, João e Maria, Presunto, Bacon Milho, Vegetariana, Donona, Marguerita, Vô João, Frango, Frango Catupiry, Frango Cheddar, Portuguesa, Dois Queijos, Palmito, Mista, À Moda, Baiana e Atum.</p>
+              </div>
+              <div class="item-footer"><span class="price">A partir de R$ 28,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Pizza Tradicional (4 Fatias)" data-price="28.00">+ 4 Fatias</button></div>
+            </div>
+          </article>
+          <article class="menu-item" data-category="tradicionais">
+            <img src="images/pizza-lenha.jpg" alt="Pizza Tradicional 8 Fatias" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info"><h3>Pizza Tradicional — 8 Fatias</h3><p>6 Fatias: R$ 31,00 | 8 Fatias: R$ 35,00 | 12 Fatias: R$ 38,00 | 14 Fatias: R$ 43,00.</p></div>
+              <div class="item-footer"><span class="price">R$ 35,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Pizza Tradicional (8 Fatias)" data-price="35.00">+ Adicionar</button></div>
+            </div>
+          </article>
+
+          <!-- Pizzas Mais Recheadas -->
+          <article class="menu-item" data-category="recheadas">
+            <img src="images/pizza-lenha.jpg" alt="Pizzas Mais Recheadas" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info">
+                <h3>Pizzas Mais Recheadas (20 Sabores)</h3>
+                <p>Apetitosa, Quatro Queijo, Frango Bom, Atum Piry, D'Charque, Mexicana, Americana, Alho à Grega, Supreme, Frango Especial, Caipira, Strogonoff de Frango, Calabresa Especial, Veneza, Camarão ao Creme, Bacon Crocante, Sabor do Nordeste, Imperial, Bacon Especial e A do Freguês.</p>
+              </div>
+              <div class="item-footer"><span class="price">A partir de R$ 30,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Pizza Mais Recheada (4 Fatias)" data-price="30.00">+ 4 Fatias</button></div>
+            </div>
+          </article>
+          <article class="menu-item" data-category="recheadas">
+            <img src="images/pizza-lenha.jpg" alt="Pizza Mais Recheada 8 Fatias" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info"><h3>Pizza Mais Recheada — 8 Fatias</h3><p>6 Fatias: R$ 35,00 | 8 Fatias: R$ 38,00 | 12 Fatias: R$ 43,00 | 14 Fatias: R$ 47,00.</p></div>
+              <div class="item-footer"><span class="price">R$ 38,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Pizza Mais Recheada (8 Fatias)" data-price="38.00">+ Adicionar</button></div>
+            </div>
+          </article>
+
+          <!-- Pizzas Premium -->
+          <article class="menu-item" data-category="premium">
+            <img src="images/pizza-lenha.jpg" alt="Pizzas Premium" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info">
+                <h3>Pizzas Premium (5 Sabores)</h3>
+                <p>Lombinho no Creme Cheddar, Hot Dog, Carne de Sol na Nata, Calabresa com Queijo Coalho e Charque Especial. (4F R$ 33 | 6F R$ 38 | 8F R$ 41 | 12F R$ 46 | 14F R$ 48)</p>
+              </div>
+              <div class="item-footer"><span class="price">A partir de R$ 33,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Pizza Premium (4 Fatias)" data-price="33.00">+ 4 Fatias</button></div>
+            </div>
+          </article>
+
+          <!-- Pizzas Doces -->
+          <article class="menu-item" data-category="doces">
+            <img src="images/esfirras-doces.jpg" alt="Pizzas Doces" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info">
+                <h3>Pizzas Doces (5 Sabores)</h3>
+                <p>Romeu e Julieta, Chocolate, Cartola, Prestígio e Confeitada. (4F R$ 30 | 6F R$ 35 | 8F R$ 38 | 12F R$ 43 | 14F R$ 46)</p>
+              </div>
+              <div class="item-footer"><span class="price">A partir de R$ 30,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Pizza Doce (4 Fatias)" data-price="30.00">+ 4 Fatias</button></div>
+            </div>
+          </article>
+
+          <!-- Esfirras -->
+          <article class="menu-item" data-category="esfirras">
+            <img src="images/esfirras-salgadas.jpg" alt="Esfirras Salgadas" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info"><h3>Esfirras Salgadas</h3><p>Frango, Frango c/ Catupiry, Calabresa, Baiana, Milho, Dois Queijos e Carne de Sol.</p></div>
+              <div class="item-footer"><span class="price">R$ 6,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Esfirra Salgada" data-price="6.00">+ Adicionar</button></div>
+            </div>
+          </article>
+          <article class="menu-item" data-category="esfirras">
+            <img src="images/esfirras-doces.jpg" alt="Esfirras Doces" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info"><h3>Esfirras Doces</h3><p>Chocolate, Prestígio, Romeu e Julieta e Chocolate Especial.</p></div>
+              <div class="item-footer"><span class="price">R$ 7,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Esfirra Doce" data-price="7.00">+ Adicionar</button></div>
+            </div>
+          </article>
+
+          <!-- Pastéis de Forno -->
+          <article class="menu-item" data-category="pasteis">
+            <img src="images/esfirras-salgadas.jpg" alt="Pastéis de Forno" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info"><h3>Pastel de Forno Tradicional</h3><p>Frango c/ Queijo, Presunto c/ Queijo ou Calabresa c/ Queijo. (c/ Catupiry: R$ 25,00)</p></div>
+              <div class="item-footer"><span class="price">R$ 20,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Pastel de Forno Tradicional" data-price="20.00">+ Adicionar</button></div>
+            </div>
+          </article>
+          <article class="menu-item" data-category="pasteis">
+            <img src="images/esfirras-salgadas.jpg" alt="Pastel Gigante" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info"><h3>Pastel Especial / Gigante</h3><p>Especial de Frango ou Gigante (Presunto, Frango, Queijo, Milho, Calabresa e Catupiry).</p></div>
+              <div class="item-footer"><span class="price">R$ 30,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Pastel Especial / Gigante" data-price="30.00">+ Adicionar</button></div>
+            </div>
+          </article>
+
+          <!-- Bebidas -->
+          <article class="menu-item" data-category="bebidas">
+            <img src="images/bebidas.jpg" alt="Refrigerante Lata e Cervejas" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info"><h3>Refrigerante Lata / Skol / Itaipava</h3><p>Coca Lata, Guaraná Lata, Skol Lata ou Itaipava Lata bem geladas.</p></div>
+              <div class="item-footer"><span class="price">R$ 6,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Bebida Lata (R$ 6,00)" data-price="6.00">+ Adicionar</button></div>
+            </div>
+          </article>
+          <article class="menu-item" data-category="bebidas">
+            <img src="images/bebidas.jpg" alt="Refrigerante 1L e Long Neck" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info"><h3>Refrigerante 1L / Long Neck</h3><p>Coca 1L, Guaraná 1L, Fanta 1L ou Long Neck (Budweiser, Heineken, Corona).</p></div>
+              <div class="item-footer"><span class="price">R$ 10,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Refrigerante 1L / Long Neck" data-price="10.00">+ Adicionar</button></div>
+            </div>
+          </article>
+          <article class="menu-item" data-category="bebidas">
+            <img src="images/bebidas.jpg" alt="Coca-Cola 2 Litros" class="menu-img" loading="lazy" />
+            <div class="menu-body">
+              <div class="item-info"><h3>Coca-Cola 2 Litros</h3><p>Guaraná 2L e Fanta 2L: R$ 14,00 | Água 500ml: R$ 2,00.</p></div>
+              <div class="item-footer"><span class="price">R$ 15,00</span><button class="btn btn-primary btn-sm add-to-cart" data-name="Coca-Cola 2L" data-price="15.00">+ Adicionar</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="sobre">
+      <div class="container about-grid">
+        <div>
+          <span class="tag">Sobre Nós</span>
+          <h2>Forno a lenha de verdade em Sertânia</h2>
+          <p>Na <strong>Pizzaria D'Itália</strong>, preparamos pizzas artesanais, esfirras e pastéis de forno com muito recheio e entrega rápida.</p>
+        </div>
+        <div class="info-box">
+          <h3>Horário &amp; Contato</h3>
+          <ul>
+            <li><span>Terça a Domingo</span><strong>18:00 – 23:30</strong></li>
+            <li><span>WhatsApp</span><strong>(87) 9817-3688</strong></li>
+          </ul>
+          <p class="address">📍 Rua 13 de Maio (Cerâmica) — Sertânia - PE</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container contact-grid">
+        <div class="contact-info-card">
+          <span class="tag">Localização</span>
+          <h2>Peça sua pizza agora</h2>
+          <div class="map-wrapper">
+            <iframe title="Mapa Pizzaria D'Itália" src="https://maps.google.com/maps?q=Rua+13+de+Maio,+Sertania+-+PE&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <h3>Enviar Pedido pelo WhatsApp</h3>
+          <div class="form-group"><label for="contactName">Seu nome</label><input type="text" id="contactName" required placeholder="Ex: João" /></div>
+          <div class="form-group"><label for="contactMessage">Sabores / Tamanho / Endereço</label><textarea id="contactMessage" rows="4" required placeholder="Ex: Pizza 8 fatias metade Calabresa, metade Frango Especial..."></textarea></div>
+          <button type="submit" class="btn btn-primary btn-full">Enviar para (87) 9817-3688</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Pizzaria D'Itália — Sertânia, PE.</p></div></footer>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header"><h3>Seu Pedido</h3><button id="closeCartBtn" aria-label="Fechar">✕</button></div>
+    <div class="cart-items" id="cartItems"><p class="empty-cart">Seu carrinho está vazio.</p></div>
+    <div class="cart-footer">
+      <div class="cart-note">
+        <label for="orderFlavors">Sabores da Pizza / Esfirra / Pastel</label>
+        <input type="text" id="orderFlavors" placeholder="Clique nos sabores abaixo ou digite..." />
+        <div class="mini-flavors" id="miniFlavorList">
+          <button type="button" class="flavor-chip" data-flavor="Calabresa">Calabresa</button>
+          <button type="button" class="flavor-chip" data-flavor="Mussarela">Mussarela</button>
+          <button type="button" class="flavor-chip" data-flavor="Frango Catupiry">Frango Catupiry</button>
+          <button type="button" class="flavor-chip" data-flavor="Portuguesa">Portuguesa</button>
+          <button type="button" class="flavor-chip" data-flavor="Quatro Queijos">Quatro Queijos</button>
+          <button type="button" class="flavor-chip" data-flavor="Apetitosa">Apetitosa</button>
+          <button type="button" class="flavor-chip" data-flavor="Frango Especial">Frango Especial</button>
+          <button type="button" class="flavor-chip" data-flavor="Carne de Sol na Nata">Carne de Sol na Nata</button>
+          <button type="button" class="flavor-chip" data-flavor="Bacon Crocante">Bacon Crocante</button>
+          <button type="button" class="flavor-chip" data-flavor="Chocolate">Chocolate</button>
+          <button type="button" class="flavor-chip" data-flavor="Prestígio">Prestígio</button>
+        </div>
+      </div>
+      <div class="cart-note">
+        <label for="orderNote">Observação (opcional)</label>
+        <textarea id="orderNote" rows="2" placeholder="Ex: Sem cebola, troco para R$ 50..."></textarea>
+      </div>
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+      <button class="btn btn-primary btn-full" id="checkoutBtn" disabled>Preencha os sabores para finalizar</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <a href="https://wa.me/558798173688?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Pizzaria%20D'It%C3%A1lia." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
